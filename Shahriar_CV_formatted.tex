@@ -1,0 +1,385 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[top=0.68in, bottom=0.72in, left=0.69in, right=0.69in, footskip=24pt]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% Colors for icons
+\definecolor{cfyellow}{RGB}{244,180,0}
+\definecolor{cfblue}{RGB}{31,138,203}
+\definecolor{cfred}{RGB}{180,35,35}
+\definecolor{lcorange}{RGB}{255,161,22}
+\definecolor{linkgray}{RGB}{90,90,90}
+
+% Page number footer: "Page 1", "Page 2", "Page 3"
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\small Page \thepage}
+
+% Custom vector icons matching reference CV style
+\newcommand{\iconEnvelope}{%
+  \raisebox{-0.12ex}{%
+    \begin{tikzpicture}[scale=0.145]
+      \fill[black, rounded corners=0.6pt] (0,0) rectangle (1.35,0.95);
+      \draw[white, line width=0.55pt] (0.08,0.88) -- (0.675,0.40) -- (1.27,0.88);
+    \end{tikzpicture}%
+  }%
+}
+
+\newcommand{\iconPhone}{%
+  \raisebox{-0.14ex}{%
+    \begin{tikzpicture}[scale=0.145]
+      \fill[black]
+        (0.15,0.95) .. controls (0.05,0.95) and (0.0,0.85) .. (0.0,0.72)
+        .. controls (0.0,0.32) and (0.32,0.0) .. (0.72,0.0)
+        .. controls (0.85,0.0) and (0.95,0.05) .. (0.95,0.15)
+        -- (0.95,0.32) .. controls (0.95,0.37) and (0.90,0.40) .. (0.84,0.38)
+        -- (0.68,0.33) .. controls (0.64,0.32) and (0.60,0.34) .. (0.57,0.38)
+        -- (0.48,0.47) .. controls (0.40,0.55) and (0.36,0.58) .. (0.38,0.68)
+        -- (0.42,0.84) .. controls (0.43,0.90) and (0.39,0.95) .. (0.32,0.95) -- cycle;
+    \end{tikzpicture}%
+  }%
+}
+
+\newcommand{\iconLocation}{%
+  \raisebox{-0.16ex}{%
+    \begin{tikzpicture}[scale=0.155]
+      \fill[black]
+        (0.5,0.0) .. controls (0.5,0.0) and (0.92,0.46) .. (0.92,0.72)
+        arc (0:180:0.42)
+        .. controls (0.08,0.46) and (0.5,0.0) .. (0.5,0.0) -- cycle;
+      \fill[white] (0.5,0.72) circle (0.16);
+    \end{tikzpicture}%
+  }%
+}
+
+\newcommand{\iconGithub}{%
+  \raisebox{-0.18ex}{%
+    \begin{tikzpicture}[scale=0.175]
+      \fill[black] (0.5,0.5) circle (0.50);
+      \fill[white] (0.37,0.01) rectangle (0.63,0.30);
+      \fill[white] (0.50,0.47) ellipse (0.28 and 0.22);
+      \fill[white] (0.25,0.55) -- (0.24,0.77) -- (0.41,0.65) -- cycle;
+      \fill[white] (0.75,0.55) -- (0.76,0.77) -- (0.59,0.65) -- cycle;
+      \draw[white, line width=0.55pt, line cap=round] (0.37,0.16) .. controls (0.23,0.16) and (0.21,0.26) .. (0.16,0.28);
+    \end{tikzpicture}%
+  }%
+}
+
+\newcommand{\iconLinkedin}{%
+  \raisebox{-0.18ex}{%
+    \begin{tikzpicture}[scale=0.165]
+      \fill[black, rounded corners=0.9pt] (0,0) rectangle (1.05,1.05);
+      \node[white, font=\sffamily\bfseries, inner sep=0pt, scale=0.62] at (0.525,0.525) {in};
+    \end{tikzpicture}%
+  }%
+}
+
+\newcommand{\iconCodeforces}{%
+  \raisebox{-0.14ex}{%
+    \begin{tikzpicture}[scale=0.175]
+      \fill[cfyellow, rounded corners=0.35pt] (0.0,0.0) rectangle (0.28,0.72);
+      \fill[cfblue, rounded corners=0.35pt] (0.38,0.0) rectangle (0.66,1.05);
+      \fill[cfred, rounded corners=0.35pt] (0.76,0.0) rectangle (1.04,0.52);
+    \end{tikzpicture}%
+  }%
+}
+
+\newcommand{\iconLeetcode}{%
+  \raisebox{-0.16ex}{%
+    \begin{tikzpicture}[scale=0.16]
+      \draw[black, line width=0.8pt, line cap=round, line join=round] (0.55,0.95) -- (0.15,0.50) -- (0.55,0.05);
+      \draw[lcorange, line width=0.8pt, line cap=round, line join=round] (0.38,0.72) .. controls (0.75,0.88) and (0.98,0.65) .. (0.98,0.45) .. controls (0.98,0.20) and (0.72,0.05) .. (0.42,0.18);
+      \draw[black!60, line width=0.7pt, line cap=round] (0.45,0.46) -- (0.95,0.46);
+    \end{tikzpicture}%
+  }%
+}
+
+\newcommand{\iconLink}{%
+  \raisebox{-0.16ex}{%
+    \begin{tikzpicture}[scale=0.29, rotate=45]
+      \draw[linkgray, line width=0.8pt, rounded corners=1.3pt] (0.0,0.0) rectangle (0.52,0.32);
+      \draw[linkgray, line width=0.8pt, rounded corners=1.3pt] (0.62,0.0) rectangle (1.14,0.32);
+      \draw[linkgray, line width=0.8pt, line cap=round] (0.38,0.16) -- (0.76,0.16);
+    \end{tikzpicture}%
+  }%
+}
+
+% Section formatting helpers (all headings bold)
+\newcommand{\cvsection}[1]{%
+  \needspace{4\baselineskip}%
+  \vspace{8pt}%
+  {\large\bfseries #1}\\[-8pt]%
+  \rule{\textwidth}{0.4pt}%
+  \vspace{3pt}%
+}
+
+\newcommand{\cvsectionbf}[1]{%
+  \needspace{4\baselineskip}%
+  \vspace{8pt}%
+  {\large\bfseries #1}\\[-8pt]%
+  \rule{\textwidth}{0.4pt}%
+  \vspace{3pt}%
+}
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% -------------------- HEADER --------------------
+\begin{center}
+  {\huge\bfseries Al Shahriar Hossain}\\[4pt]
+  {\small
+    \iconEnvelope\ \href{mailto:shahriarhossain1837@gmail.com}{\underline{shahriarhossain1837@gmail.com}}
+    \;\textbar\;
+    \iconPhone\ \href{tel:+8801533787619}{\underline{+8801533787619}}
+    \;\textbar\;
+    \iconLocation\ Cumilla, Bangladesh\\[2pt]
+    \iconGithub\ GitHub: \href{https://github.com/ShahriarParib}{\underline{ShahriarParib}}
+    \;\textbar\;
+    \iconLinkedin\ LinkedIn: \href{https://www.linkedin.com/in/shahriar-hossain-48ba8824a}{\underline{shahriar-hossain-48ba8824a}}\\[2pt]
+    \iconCodeforces\ Codeforces: \href{https://codeforces.com/profile/NsTp__Eastern}{\underline{NsTp\_\_Eastern}}
+    \;\textbar\;
+    \iconLeetcode\ LeetCode: \href{https://leetcode.com/u/NsTp__Eastern/}{\underline{NsTp\_\_Eastern}}
+  }
+\end{center}
+
+\vspace{-6pt}
+
+% -------------------- EDUCATION --------------------
+\cvsection{Education}
+
+\begin{list}{}{\leftmargin=1.1em \rightmargin=0pt \topsep=0pt \partopsep=0pt \parsep=0pt \itemsep=2pt}
+\item[]
+  \textbf{Chittagong University of Engineering and Technology (CUET)} \hfill 2023--2027\\
+  B.Sc. in Computer Science \& Engineering \hfill \textbf{CGPA: 3.84 (till 6th semester)}\\
+  \raggedright
+  \textbf{Coursework:} Object-Oriented Programming, Data Structures, Algorithms, Operating Systems, Database Management Systems, Artificial Intelligence, Machine Learning\\[3pt]
+  \textbf{Cumilla Victoria Govt. College, Cumilla}\\
+  HSC (GPA: 5.00 -- Board Scholarship) \hfill 2019--2021\\[3pt]
+  \textbf{Cumilla Zilla School, Cumilla}\\
+  SSC (GPA: 5.00 -- Board Scholarship) \hfill 2017--2019
+\end{list}
+
+% -------------------- SKILLS --------------------
+\cvsection{Skills}
+
+\begin{list}{}{\leftmargin=1.1em \rightmargin=0pt \topsep=0pt \partopsep=0pt \parsep=0pt \itemsep=2pt}
+\item[]
+  \raggedright
+  \textbf{Machine Learning \& NLP:} Python, PyTorch, HuggingFace Transformers, PEFT/QLoRA, Scikit-learn, LightGBM, SHAP, Pandas\\
+  \textbf{Programming Languages:} C, C++, C\#, Java, Python, TypeScript\\
+  \textbf{Frontend \& Backend:} HTML, CSS, React, Next.js, JavaFX, FastAPI, Spring Boot, ASP.NET Core, Firebase, MySQL, SQL Server\\
+  \textbf{Tools \& Platforms:} GitHub, Docker, Kubernetes, IntelliJ IDEA, Visual Studio Code
+\end{list}
+
+% -------------------- UNDERGRADUATE THESIS --------------------
+\cvsectionbf{Undergraduate Thesis}
+
+\raggedright
+\textbf{Title:} A Safety Fine-Tuning Framework for Open-Source LLMs Against Bangla Jailbreak Attacks\\
+\textbf{Supervisor:} Dr. Mohammad Shamsul Arefin, Professor, CSE, CUET\\
+\textbf{Description:} Built the \textit{BanglaShield} adversarial jailbreak dataset across Native Bangla, Banglish, and Bangla-English Code-Mixed inputs for single-turn and multi-turn attacks. Evaluated open-source LLMs under indirect instruction, obfuscation, and context manipulation using provenance-tracked, seed-split data. Applied QLoRA-based supervised fine-tuning (SFT) and benchmarked safety alignment via ASR, DSR, FRR, and benign helpfulness.
+
+% -------------------- PUBLICATIONS --------------------
+\cvsection{Publications}
+
+{\small
+\begin{enumerate}[leftmargin=2.4em, labelsep=0.55em, itemsep=5pt, topsep=2pt, parsep=0pt]
+  \raggedright
+  \item \textbf{Hossain, A. S.}, Chowdhury, M. (2026). \textit{Daily Hydropower Generation Forecasting Scheme Using Satellite Climate Data, SHAP, and LightGBM Technique.} In Proceedings of the 4th IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI 2026), Gwalior, India. \href{https://doi.org/10.1109/IATMSI68868.2026.11466157}{\iconLink}
+
+  \item Chowdhury, M., Sen, P., \textbf{Hossain, A. S.}, Sultana, R., Asif, M. N. I., Zaman, S. (2026). \textit{An Explainable Machine Learning and Ensemble Stacking Approach Based Multiclass Intellectual Property (IP) Rights Violation Prediction Scheme.} In Proceedings of the IEEE International Conference on Sustainable and Futuristic Technologies (ICSFT 2026), Pune, India. \href{https://doi.org/10.1109/ICSFT67370.2026.11566142}{\iconLink}
+
+  \item \textbf{Hossain, A. S.}, Turj, Y. J., Ashraf, K., Chowdhury, M. (2026). \textit{An Explainable Photovoltaic Power Output Prediction Model Using Light GBM, RFE, Geospatial Dataset, and SHAP.} In Proceedings of the 9th International Conference on Circuit, Power and Computing Technologies (ICCPCT 2026), Kollam, India. \href{https://doi.org/10.1109/ICCPCT70290.2026.11654848}{\iconLink}
+
+  \needspace{5\baselineskip}
+  \item Chowdhury, M., Yeasin, M., Abdullah, S., Sen, P., Perven, S., \textbf{Hossain, A. S.} (2026). \textit{An Ensemble Based Machine Learning Approach for Multi-class Procurement Fraud Prediction with Explainable AI and Feature Engineering.} In Proceedings of the 3rd International Conference on Data Science and Business Systems (ICDSBS 2026), Singapore. \href{https://doi.org/10.1109/ICDSBS69077.2026.11634833}{\iconLink}
+\end{enumerate}
+}
+
+% -------------------- PROJECTS --------------------
+\newpage
+\cvsection{Projects}
+
+\begin{list}{}{\leftmargin=1.1em \rightmargin=0pt \topsep=0pt \partopsep=0pt \parsep=0pt \itemsep=4pt}
+\item[]
+  \textbf{Fuel Supply Intelligence \& Resilience Platform (FSIP)} \href{https://github.com/ShahriarParib/Bio-Fuel}{\iconLink} {\small \textbar\ \textit{Python, TypeScript, React, Redis, Docker, K8s}}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \small\raggedright
+    \item Built an autonomous fuel dispatch platform for BUP CSE FEST 2026 (99\%--100\% demand served, 0 overflows)
+    \item Implemented 10h stockout forecasting, Monte Carlo risk analysis, and rolling-horizon LP optimization (PuLP)
+    \item Deployed on Docker and Kubernetes with Prometheus/Grafana monitoring and CI/CD (240 tests, 11/11 drills)
+  \end{itemize}
+
+\item[]
+  \textbf{BanglaMultiScript} \href{https://github.com/ShahriarParib/BanglaMultiScript}{\iconLink} {\small \textbar\ \textit{Python, NLP, PyPI, CLI, GitHub Actions}}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \small\raggedright
+    \item Published a PyPI toolkit converting Bangla script into natural Banglish and Code-Mixed text
+    \item Achieved 2,000+ sent/sec CPU throughput with CLI and DataFrame support for LLM alignment
+  \end{itemize}
+
+\item[]
+  \textbf{Kaptai--Karnaphuli Dam Hydropower Dataset} \href{https://github.com/ShahriarParib/Kaptai-Karnaphuli-Dam-Hydropower-Output-Dataset}{\iconLink} {\small \textbar\ \textit{Python, Pandas, NASA IMERG, Time-Series}}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \small\raggedright
+    \item Curated a 1,759-sample time-series dataset (2021--2025) from Karnaphuli generation and NASA IMERG data
+    \item Published on GitHub, Zenodo, and Kaggle supporting the IEEE IATMSI 2026 hydropower forecasting paper
+  \end{itemize}
+
+\item[]
+  \textbf{Quiz Application System} \href{https://github.com/ShahriarParib/Java-Project-Quiz-Application}{\iconLink} {\small \textbar\ \textit{Java, JavaFX}}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \small\raggedright
+    \item Developed a JavaFX-based desktop examination platform
+    \item Implemented automated evaluation and score calculation
+  \end{itemize}
+
+\item[]
+  \textbf{Media Library Management System} \href{https://github.com/ShahriarParib/Media-library-project}{\iconLink} {\small \textbar\ \textit{C\#}}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \small\raggedright
+    \item Built an object-oriented media management system in C\# using encapsulation, inheritance, and polymorphism
+    \item Implemented modular design for maintainability
+  \end{itemize}
+\end{list}
+
+% -------------------- EXPERIENCE --------------------
+\cvsection{Experience}
+
+\begin{list}{}{\leftmargin=1.1em \rightmargin=0pt \topsep=0pt \partopsep=0pt \parsep=0pt \itemsep=4pt}
+\item[]
+  \textbf{TechOptions} {\small (Bara Moghbazar, New Eskaton, Dhaka-1000; Remote)} \hfill Jun 2026 -- Present\\
+  AI Research Intern (BanglaLLM)
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \small\raggedright
+    \item Contributed to the BanglaLLM Sovereign AI Platform via data engineering, instruction tuning, and evaluation
+    \item Assisted in NLP/LLM research on prompt engineering, benchmarking, and bilingual (Bangla--English) systems
+  \end{itemize}
+
+\item[]
+  \textbf{Brain Machine AI} {\small (Software Technology Park, Agrabad, Chattogram)} \hfill 3 Weeks\\
+  Industrial Attachment
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \small\raggedright
+    \item Completed a 3-week academic industrial attachment focused on AI, Machine Learning, and Image Processing
+    \item Gained hands-on experience in Data Analytics, Data Annotation, and real-world AI workflows
+  \end{itemize}
+\end{list}
+
+% -------------------- ACHIEVEMENTS --------------------
+\cvsection{Achievements}
+
+\begin{list}{}{\leftmargin=1.1em \rightmargin=0pt \topsep=0pt \partopsep=0pt \parsep=0pt \itemsep=2pt}
+\item[]
+  \textbf{Machine Learning}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \raggedright
+    \item \textbf{3rd Prize} -- AI Hackathon, Organized by Mysoftheaven BD and CUET CSE Department
+  \end{itemize}
+\item[]
+  \textbf{Academic Achievements}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \raggedright
+    \item \textbf{1st Runner-up (Regional)} -- Bangladesh Mathematics Olympiad 2016
+    \item \textbf{1st Runner-up (Regional)} -- Physics Olympiad 2016
+    \item \textbf{1st Runner-up (Math)} -- CZS SC National Science Carnival
+  \end{itemize}
+\item[]
+  \textbf{Competitive Programming}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \raggedright
+    \item \textbf{Solved 200+ problems} across multiple online judges
+    \item \textbf{Codeforces:} \href{https://codeforces.com/profile/NsTp__Eastern}{\underline{NsTp\_\_Eastern}}
+    \item \textbf{LeetCode:} \href{https://leetcode.com/u/NsTp__Eastern/}{\underline{NsTp\_\_Eastern}}
+  \end{itemize}
+\end{list}
+
+% -------------------- TRAINING --------------------
+\cvsectionbf{Training}
+
+\begin{list}{}{\leftmargin=1.1em \rightmargin=0pt \topsep=0pt \partopsep=0pt \parsep=0pt \itemsep=2pt}
+\item[]
+  \textbf{EDGE ICT, CUET} \hfill 2026 -- 80 Hours\\
+  Digital Skills for Students (DS4) -- Full-Stack Web Development
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt]
+    \small\raggedright
+    \item Hands-on training in ASP.NET Core, React.js, SQL Server, REST APIs, and JWT authentication
+  \end{itemize}
+\end{list}
+
+% -------------------- CERTIFICATIONS --------------------
+\needspace{6\baselineskip}
+\cvsectionbf{Certifications}
+
+\begin{itemize}[leftmargin=2.2em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \raggedright
+  \item Career Essentials in Software Development -- Microsoft \& LinkedIn
+  \item Programming Foundations: Beyond the Fundamentals -- LinkedIn Learning
+  \item Fundamental AI Concepts -- Microsoft
+\end{itemize}
+
+% -------------------- RESEARCH INTERESTS --------------------
+\cvsectionbf{Research Interests}
+
+\begin{itemize}[leftmargin=2.2em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \raggedright
+  \item Natural Language Processing (NLP)
+  \item Large Language Models (LLMs) \& AI Safety Alignment
+  \item Explainable AI (XAI) \& Applied Machine Learning
+\end{itemize}
+
+% -------------------- LEADERSHIP & CO-CURRICULAR ACTIVITIES --------------------
+\cvsectionbf{Leadership Experience}
+
+\begin{list}{}{\leftmargin=1.1em \rightmargin=0pt \topsep=0pt \partopsep=0pt \parsep=0pt \itemsep=3pt}
+\item[]
+  \textbf{CUET Computer Club} \hfill Jun 2026 -- Present\\
+  Machine Learning Lead\\[3pt]
+  \textbf{IEEE Computer Society, CUET Student Branch Chapter} \hfill Jul 2026 -- Present\\
+  Executive Coordinator (ML Wing)\\[3pt]
+  \textbf{IEEE Student Branch CUET} \hfill Jun 2026 -- Present\\
+  Executive Member\\[3pt]
+  \textbf{Prodip School} \hfill Aug 2026 -- Present\\
+  Joint Finance Secretary\\[3pt]
+  \textbf{Greater Cumilla Student Forum, CUET} \hfill Jul 2026 -- Present\\
+  IT Secretary\\[3pt]
+  \textbf{Green For Peace} \hfill Aug 2026 -- Present\\
+  Education and Volunteer Support Secretary\\[3pt]
+  \textbf{National High School Programming Contest (NHSPC) 2026} \hfill 2026\\
+  Volunteer\\[3pt]
+  \textbf{Bangladesh Red Crescent Society} \hfill Jan 2017 -- Jun 2019\\
+  Former Member
+\end{list}
+
+% -------------------- REFERENCES --------------------
+\cvsectionbf{References}
+
+\begin{itemize}[leftmargin=2.2em, itemsep=5pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Dr. Mohammad Shamsul Arefin}\\
+    Professor, Department of CSE, CUET\\
+    \href{mailto:sarefin@cuet.ac.bd}{\texttt{sarefin@cuet.ac.bd}}
+
+  \item \textbf{Dr. Mahfuzulhoq Chowdhury}\\
+    Professor, Department of CSE, CUET\\
+    \href{mailto:mahfuz@cuet.ac.bd}{\texttt{mahfuz@cuet.ac.bd}}
+\end{itemize}
+
+% -------------------- DECLARATION --------------------
+\cvsectionbf{Declaration}
+
+I acknowledge that the above information is true and correct.\\[10pt]
+Sincerely,\\[24pt]
+Al Shahriar Hossain
+
+\end{document}
